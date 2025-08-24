@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dota 2 - Информационный портал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0e2a 0%, #1a1f4b 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(7, 9, 33, 0.9);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #eeba30;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #d6504e;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #eeba30;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3') no-repeat center center/cover;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #eeba30;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #d6504e;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #eeba30;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #eeba30;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 50px;
+            color: #d6504e;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #eeba30;
+        }
+        
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .hero-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .hero-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .hero-card-content {
+            padding: 20px;
+        }
+        
+        .hero-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #eeba30;
+        }
+        
+        .hero-role {
+            display: inline-block;
+            background: rgba(214, 80, 78, 0.3);
+            color: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background: #070921;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: #f5f5f5;
+            font-size: 24px;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #eeba30;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>Dota 2 Info</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#heroes">Герои</a></li>
+                <li><a href="#updates">Обновления</a></li>
+                <li><a href="#tournaments">Турниры</a></li>
+                <li><a href="#guides">Гайды</a></li>
+                <li><a href="#about">О проекте</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Dota 2 - Легендарная MOBA игра</h1>
+        <p>Узнайте всё о героях, предметах, стратегиях и последних обновлениях игры</p>
+        <a href="#features" class="btn">Узнать больше</a>
+    </section>
+
+    <section id="features" class="container">
+        <h2 class="section-title">Почему Dota 2?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Мультиплеер</h3>
+                <p>Сражайтесь вместе с друзьями против игроков со всего мира в захватывающих матчах 5 на 5.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-sync-alt"></i>
+                <h3>Постоянные обновления</h3>
+                <p>Регулярные обновления игры добавляют новый контент, баланс и улучшения геймплея.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-trophy"></i>
+                <h3>Киберспорт</h3>
+                <p>Станьте частью киберспортивной индустрии с турнирами на миллионы долларов.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="heroes">Популярные герои</h2>
+        <div class="heroes-grid">
+            <div class="hero-card">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.jpg" alt="Anti-Mage">
+                <div class="hero-card-content">
+                    <h3>Anti-Mage</h3>
+                    <span class="hero-role">Carry / Escape</span>
+                    <p>Ловкий герой с способностью быстро перемещаться и сжигать ману врагам.</p>
+                </div>
+            </div>
+            <div class="hero-card">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.jpg" alt="Pudge">
+                <div class="hero-card-content">
+                    <h3>Pudge</h3>
+                    <span class="hero-role">Disabler / Durable</span>
+                    <p>Знаменитый мясник с крюком, способный выдергивать врагов из толпы.</p>
+                </div>
+            </div>
+            <div class="hero-card">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.jpg" alt="Invoker">
+                <div class="hero-card-content">
+                    <h3>Invoker</h3>
+                    <span class="hero-role">Carry / Nuker</span>
+                    <p>Маг с доступом к 10 различным заклинаниям, требующий высокого мастерства.</p>
+                </div>
+            </div>
+            <div class="hero-card">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.jpg" alt="Juggernaut">
+                <div class="hero-card-content">
+                    <h3>Juggernaut</h3>
+                    <span class="hero-role">Carry / Pusher</span>
+                    <p>Самый популярный керри-герой с иммунитетом к магии и смертоносным ультом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title" id="updates">Последние обновления</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-map"></i>
+                <h3>Новая карта</h3>
+                <p>В последнем обновлении добавлены изменения ландшафта и новые элементы на карте.</p>
+                <a href="#" class="btn">Подробнее</a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Баланс героев</h3>
+                <p>Изменения характеристик и способностей у 20+ героев для улучшения баланса игры.</p>
+                <a href="#" class="btn">Подробнее</a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gift"></i>
+                <h3>Новые предметы</h3>
+                <p>Добавлены 5 новых артефактов, которые изменят текущую мету и стратегии.</p>
+                <a href="#" class="btn">Подробнее</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>Dota 2 Info</span>
+            </div>
+            <p>Информационный портал по Dota 2. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-steam"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>Dota и логотип Dota являются товарными знаками корпорации Valve.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Динамическое обновление года в футере
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyright = document.querySelector('footer p:last-of-type');
+            if (copyright) {
+                copyright.innerHTML = `© ${year} Dota 2 Info. Все права защищены.`;
+            }
+        });
+    </script>
+</body>
+</html>
