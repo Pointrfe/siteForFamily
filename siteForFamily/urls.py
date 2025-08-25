@@ -15,9 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from dota2 import views as dota
+from django.urls import path,include
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', dota.index, name='index')
+    path('',include('dota2.urls',namespace='main'))
 ]
